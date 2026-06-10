@@ -45,6 +45,7 @@ def hasReleaseSigning = (releaseStoreFile != null && releaseStorePassword != nul
 android {
     namespace "work.newtab.qinglong"
     compileSdkVersion 36
+    ndkVersion "28.2.13676358"
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
@@ -61,7 +62,7 @@ android {
 
     defaultConfig {
         applicationId "work.master.qinglongapp"
-        minSdkVersion 28
+        minSdkVersion 33
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()
         versionName flutterVersionName
@@ -82,6 +83,9 @@ android {
     buildTypes {
         release {
             signingConfig hasReleaseSigning ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
             signingConfig signingConfigs.debug

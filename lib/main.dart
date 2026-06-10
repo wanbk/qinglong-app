@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -26,99 +27,116 @@ var navigatorState = GlobalKey<NavigatorState>();
 bool openAuth = false;
 var logger = Logger();
 
+final _globalErrorNotifier = ValueNotifier<String>("");
+
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await SpUtil.getInstance();
-  getIt.registerSingleton<MultiAccountUserInfoViewModel>(
-      MultiAccountUserInfoViewModel());
-  MultiAccountUserInfoViewModel.payedVIP(typeSVIP);
-  getIt.get<MultiAccountUserInfoViewModel>().initVipState();
-  openAuth = SpUtil.getBool(spOpenAuth, defValue: false);
-  await SystemChrome.setPreferredOrientations(
-    [
-      DeviceOrientation.portraitUp,
-      DeviceOrientation.portraitDown,
-    ],
-  );
-  runApp(
-    ProviderScope(
-      overrides: [
-        themeProvider,
-      ],
-      child: const QlApp(),
-    ),
-  );
-  ErrorWidget.builder = (FlutterErrorDetails flutterErrorDetail) {
-    print(flutterErrorDetail.toString());
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Builder(builder: (context) {
-        return GestureDetector(
-          onDoubleTap: () {
-            showCupertinoDialog(
-              context: context,
-              useRootNavigator: false,
-              builder: (childContext) => CupertinoAlertDialog(
-                title: const Text("温馨提示"),
-                content: const Text("确定要还原App所有配置吗,本次操作不可逆?"),
-                actions: [
-                  CupertinoDialogAction(
-                    child: const Text(
-                      "取消",
+  runZonedGuarded(() async {
+    WidgetsFlutterBinding.ensureInitialized();
+
+    FlutterError.onError = (FlutterErrorDetails details) {
+      final msg = "FlutterError: ${details.exception}\n${details.stack}";
+      print(msg);
+      _globalErrorNotifier.value = msg;
+    };
+
+    try {
+      await SpUtil.getInstance();
+      getIt.registerSingleton<MultiAccountUserInfoViewModel>(
+          MultiAccountUserInfoViewModel());
+      MultiAccountUserInfoViewModel.payedVIP(typeSVIP);
+      getIt.get<MultiAccountUserInfoViewModel>().initVipState();
+      openAuth = SpUtil.getBool(spOpenAuth, defValue: false);
+      await SystemChrome.setPreferredOrientations(
+        [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+      );
+    } catch (e, s) {
+      _globalErrorNotifier.value = "Init Error: $e\n$s";
+    }
+    runApp(
+      ProviderScope(
+        overrides: [
+          themeProvider,
+        ],
+        child: const QlApp(),
+      ),
+    );
+    ErrorWidget.builder = (FlutterErrorDetails flutterErrorDetail) {
+      print(flutterErrorDetail.toString());
+      return Scaffold(
+        backgroundColor: Colors.white,
+        body: Builder(builder: (context) {
+          return GestureDetector(
+            onDoubleTap: () {
+              showCupertinoDialog(
+                context: context,
+                useRootNavigator: false,
+                builder: (childContext) => CupertinoAlertDialog(
+                  title: const Text("温馨提示"),
+                  content: const Text("确定要还原App所有配置吗,本次操作不可逆?"),
+                  actions: [
+                    CupertinoDialogAction(
+                      child: const Text(
+                        "取消",
+                      ),
+                      onPressed: () {
+                        Navigator.of(childContext).pop();
+                      },
                     ),
-                    onPressed: () {
-                      Navigator.of(childContext).pop();
-                    },
-                  ),
-                  CupertinoDialogAction(
-                    child: const Text(
-                      "确定",
+                    CupertinoDialogAction(
+                      child: const Text(
+                        "确定",
+                      ),
+                      onPressed: () {
+                        SpUtil.clear();
+                        "已完成,请重启App".toast();
+                        Navigator.of(context).pop();
+                      },
                     ),
-                    onPressed: () {
-                      SpUtil.clear();
-                      "已完成,请重启App".toast();
-                      Navigator.of(context).pop();
-                    },
-                  ),
-                ],
-              ),
-            );
-          },
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 15,
-              ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    "报错了:${flutterErrorDetail.toString()}",
-                    maxLines: 5,
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  const Text(
-                    "请尝试右滑退出页面,或者重启App,如果打开App之后就报错,一直无法进入首页正常操作,请双击这段文字,清空所有本地配置数据(不会删除本地备份的数据文件),恢复App原始状态,注意,此操作不可逆",
-                    maxLines: 10,
-                    style: TextStyle(
-                      color: Color(0xffFB5858),
+                  ],
+                ),
+              );
+            },
+            child: Center(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 15,
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      "报错了:${flutterErrorDetail.toString()}",
+                      maxLines: 5,
                     ),
-                  ),
-                ],
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    const Text(
+                      "请尝试右滑退出页面,或者重启App,如果打开App之后就报错,一直无法进入首页正常操作,请双击这段文字,清空所有本地配置数据(不会删除本地备份的数据文件),恢复App原始状态,注意,此操作不可逆",
+                      maxLines: 10,
+                      style: TextStyle(
+                        color: Color(0xffFB5858),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      }),
-    );
-  };
-  if (Platform.isAndroid) {
-    SystemUiOverlayStyle style =
-        const SystemUiOverlayStyle(statusBarColor: Colors.transparent);
-    SystemChrome.setSystemUIOverlayStyle(style);
-  }
+          );
+        }),
+      );
+    };
+    if (Platform.isAndroid) {
+      SystemUiOverlayStyle style =
+          const SystemUiOverlayStyle(statusBarColor: Colors.transparent);
+      SystemChrome.setSystemUIOverlayStyle(style);
+    }
+  }, (error, stack) {
+    _globalErrorNotifier.value = "Zone Error: $error\n$stack";
+  });
 }
 
 class QlApp extends ConsumerStatefulWidget {
@@ -186,7 +204,7 @@ class QlAppState extends ConsumerState<QlApp> with WidgetsBindingObserver {
         );
         return MediaQuery(
           data: MediaQuery.of(context).copyWith(
-            textScaleFactor: textScaleFactor,
+            textScaler: TextScaler.linear(textScaleFactor),
           ),
           child: ScrollConfiguration(
             behavior: const ScrollPhysicsConfig(),
@@ -200,7 +218,6 @@ class QlAppState extends ConsumerState<QlApp> with WidgetsBindingObserver {
       ],
       theme: ref.watch<ThemeViewModel>(themeProvider).currentTheme,
       home: const MultiAccountPage(),
-      // home: LoginPage(),
     );
   }
 }

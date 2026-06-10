@@ -41,8 +41,10 @@ class HomePageState extends ConsumerState<HomePage> {
     initTitles();
     super.initState();
     SingleAccountPageState.of(context)?.registerICloud();
-    SingleAccountPageState.of(context)
-        ?.registerHttp(SingleAccountPageState.ofUserInfo(context).host!);
+    String? host = SingleAccountPageState.ofUserInfo(context).host;
+    if (host != null && host.isNotEmpty) {
+      SingleAccountPageState.of(context)?.registerHttp(host);
+    }
     WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
       getSystemBean(context);
     });
@@ -82,6 +84,7 @@ class HomePageState extends ConsumerState<HomePage> {
   }
 
   void getSystemBean(BuildContext context) async {
+    try {
     var bean = await SingleAccountPageState.ofApi(context).system();
 
     if (!bean.success) {
@@ -194,6 +197,12 @@ class HomePageState extends ConsumerState<HomePage> {
       );
       updateSystemBean();
     }
+    } catch (e) {
+      logger.e("getSystemBean error: $e");
+      SingleAccountPageState.of(context)
+          ?.registerSystemBean("2.10.13", false);
+      updateSystemBean();
+    }
   }
 
   @override
@@ -226,24 +235,16 @@ class HomePageState extends ConsumerState<HomePage> {
                   index: ref.watch<int>(SingleAccountPageState.ofHomeIndexProvider(context)(
                       getProviderName(context))),
                   children: [
-                    Positioned.fill(
-                      child: TaskPage(
-                        key: taskKey,
-                        loading: !getSystemBeanSuccess,
-                      ),
+                    TaskPage(
+                      key: taskKey,
+                      loading: !getSystemBeanSuccess,
                     ),
-                    Positioned.fill(
-                      child: EnvPage(
-                        key: envKey,
-                      ),
+                    EnvPage(
+                      key: envKey,
                     ),
-                    const Positioned.fill(
-                      child: ConfigPage(),
-                    ),
-                    Positioned.fill(
-                      child: OtherPage(
-                        key: meKey,
-                      ),
+                    const ConfigPage(),
+                    OtherPage(
+                      key: meKey,
                     ),
                   ],
                 ),

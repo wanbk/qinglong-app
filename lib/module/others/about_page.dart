@@ -264,7 +264,7 @@ class _AboutPageState extends ConsumerState<AboutPage> with LazyLoadState<AboutP
                           ),
                           onTap: () async {
                             try {
-                              await launchUrl(Uri.tryParse("https://github.com/LinxiDev/qinglong-app/wiki/qinglong-app%E2%80%90Wiki")!);
+                              await launchUrl(Uri.tryParse("https://github.com/wanbk/qinglong-app/releases")!);
                             } catch (e) {
                               logger.e(e);
                             }
@@ -316,7 +316,7 @@ class _AboutPageState extends ConsumerState<AboutPage> with LazyLoadState<AboutP
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () {
-                          _launchURL("https://newtab.work/PrivacyPolicy.html");
+                          _launchURL("https://github.com/wanbk/qinglong-app");
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -359,7 +359,7 @@ class _AboutPageState extends ConsumerState<AboutPage> with LazyLoadState<AboutP
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: () {
-                          _launchURL("https://github.com/LinxiDev/qinglong-app/wiki/qinglong-app%E2%80%90Wiki");
+                          _launchURL("https://github.com/wanbk/qinglong-app/releases");
                         },
                         child: Padding(
                           padding: const EdgeInsets.symmetric(
@@ -407,7 +407,7 @@ class _AboutPageState extends ConsumerState<AboutPage> with LazyLoadState<AboutP
                         ),
                         onTap: () {
                           if (Platform.isAndroid) {
-                            Share.share("分享一款好用的青龙客户端，快去点击下面的链接地址下载吧 https://github.com/LinxiDev/qinglong-app/wiki/qinglong-app%E2%80%90Wiki");
+                            Share.share("分享一款好用的青龙客户端，快去点击下面的链接地址下载吧 https://github.com/wanbk/qinglong-app/releases");
                           } else {
                             Share.share("分享一款好用的青龙客户端，快去美区 AppStore 搜索『青龙客户端』或者点击下面的链接地址下载吧 https://apps.apple.com/us/app/id1625871665");
                           }
