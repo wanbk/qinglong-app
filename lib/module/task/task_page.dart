@@ -898,23 +898,7 @@ class _ListBodyState extends ConsumerState<ListBodyWidget> with AutomaticKeepAli
       },
       itemCount: widget.list.length,
       separatorBuilder: (BuildContext context, int index) {
-        TaskBean item = widget.list[index];
-        if (widget.searchText.isEmpty ||
-            (item.name?.toLowerCase().contains(widget.searchText.toLowerCase()) ?? false) ||
-            (item.command?.toLowerCase().contains(widget.searchText.toLowerCase()) ?? false) ||
-            (item.schedule?.contains(widget.searchText.toLowerCase()) ?? false)) {
-          return Container(
-            color: item.isPinned == 1
-                ? ref.watch(themeProvider).themeColor.pinColor()
-                : ref.watch(themeProvider).themeColor.settingBgColor(),
-            child: Divider(
-              height: 1,
-              indent: widget.editMode ? 55 : 15,
-            ),
-          );
-        } else {
-          return const SizedBox.shrink();
-        }
+        return const SizedBox.shrink();
       },
     );
   }
@@ -1028,12 +1012,29 @@ class TaskItemCell extends StatelessWidget {
           ),
         ],
       ),
-      child: Material(
-        color: bean.isPinned == 1
-            ? ref.watch(themeProvider).themeColor.pinColor()
-            : ref.watch(themeProvider).themeColor.settingBgColor(),
-        child: InkWell(
-          onTap: () {
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+        decoration: BoxDecoration(
+          color: bean.isPinned == 1
+              ? ref.watch(themeProvider).themeColor.pinColor()
+              : ref.watch(themeProvider).themeColor.settingBgColor(),
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Material(
+          color: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () {
             if (editMode) {
               checkedCallback(bean.sId ?? "");
             } else {
@@ -1175,6 +1176,7 @@ class TaskItemCell extends StatelessWidget {
             ],
           ),
         ),
+      ),
       ),
     );
   }

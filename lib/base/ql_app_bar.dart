@@ -48,7 +48,7 @@ class QlAppBar extends ConsumerWidget implements PreferredSizeWidget {
           ),
           child: Center(
             child: Icon(
-              CupertinoIcons.left_chevron,
+              CupertinoIcons.chevron_left,
               color: Theme.of(context).appBarTheme.iconTheme?.color,
             ),
           ),
@@ -59,6 +59,9 @@ class QlAppBar extends ConsumerWidget implements PreferredSizeWidget {
     Widget appBar = AppBar(
       leading: canBack ? back : null,
       automaticallyImplyLeading: canBack,
+      backgroundColor: Colors.transparent,
+      elevation: 0,
+      toolbarHeight: kToolbarHeight,
       title: GestureDetector(
         onTap: () {
           if (!canClick2Vip) return;
@@ -77,6 +80,10 @@ class QlAppBar extends ConsumerWidget implements PreferredSizeWidget {
         },
         child: Text(
           title,
+          style: const TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
       centerTitle: true,
@@ -88,6 +95,13 @@ class QlAppBar extends ConsumerWidget implements PreferredSizeWidget {
         decoration: BoxDecoration(
           gradient: LinearGradient(
               colors: ref.watch(themeProvider).themeColor.appBarBg()),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
+            ),
+          ],
         ),
         child: appBar,
       );

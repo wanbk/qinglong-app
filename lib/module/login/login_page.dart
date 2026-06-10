@@ -175,45 +175,49 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                       SizedBox(
                         height: MediaQuery.of(context).size.height / 15,
                       ),
-                      Row(
-                        children: [
-                          const SizedBox(
-                            width: 40,
-                            child: Text(
-                              "域名",
-                              style: TextStyle(
-                                fontSize: 16,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 30,
-                          ),
-                          Expanded(
-                            child: TextField(
-                              onChanged: (_) {
-                                setState(() {});
-                              },
-                              controller: _hostController,
-                              decoration: InputDecoration(
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                isDense: true,
-                                contentPadding: const EdgeInsets.all(4),
-                                hintText: "http://1.1.1.1:5700",
-                                hintStyle: TextStyle(
+                      Container(
+                        decoration: BoxDecoration(
+                          color: ref.watch(themeProvider).themeColor.searchBgColor(),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
+                        child: Row(
+                          children: [
+                            const SizedBox(
+                              width: 40,
+                              child: Text(
+                                "域名",
+                                style: TextStyle(
                                   fontSize: 16,
-                                  color: ref.watch(themeProvider).themeColor.hintColor(),
                                 ),
                               ),
-                              autofocus: false,
                             ),
-                          ),
-                        ],
-                      ),
-                      const Divider(
-                        color: Color(0xff999999),
+                            const SizedBox(
+                              width: 30,
+                            ),
+                            Expanded(
+                              child: TextField(
+                                onChanged: (_) {
+                                  setState(() {});
+                                },
+                                controller: _hostController,
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  isDense: true,
+                                  contentPadding: const EdgeInsets.all(4),
+                                  hintText: "http://1.1.1.1:5700",
+                                  hintStyle: TextStyle(
+                                    fontSize: 16,
+                                    color: ref.watch(themeProvider).themeColor.hintColor(),
+                                  ),
+                                ),
+                                autofocus: false,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       const SizedBox(
                         height: 10,
@@ -223,131 +227,146 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            children: [
-                              const SizedBox(
-                                child: Text(
-                                  "账户",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                  ),
-                                ),
-                                width: 40,
-                              ),
-                              const SizedBox(
-                                width: 30,
-                              ),
-                              Expanded(
-                                child: TextField(
-                                  onChanged: (_) {
-                                    setState(() {});
-                                  },
-                                  controller: _userNameController,
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    enabledBorder: InputBorder.none,
-                                    focusedBorder: InputBorder.none,
-                                    isDense: true,
-                                    contentPadding: const EdgeInsets.all(4),
-                                    hintText: "请输入账户",
-                                    hintStyle: TextStyle(
+                          Container(
+                            decoration: BoxDecoration(
+                              color: ref.watch(themeProvider).themeColor.searchBgColor(),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
+                            child: Row(
+                              children: [
+                                const SizedBox(
+                                  child: Text(
+                                    "账户",
+                                    style: TextStyle(
                                       fontSize: 16,
-                                      color: ref.watch(themeProvider).themeColor.hintColor(),
                                     ),
                                   ),
-                                  autofocus: false,
+                                  width: 40,
                                 ),
-                              ),
-                            ],
-                          ),
-                          const Divider(
-                            color: Color(0xff999999),
+                                const SizedBox(
+                                  width: 30,
+                                ),
+                                Expanded(
+                                  child: TextField(
+                                    onChanged: (_) {
+                                      setState(() {});
+                                    },
+                                    controller: _userNameController,
+                                    decoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      enabledBorder: InputBorder.none,
+                                      focusedBorder: InputBorder.none,
+                                      isDense: true,
+                                      contentPadding: const EdgeInsets.all(4),
+                                      hintText: "请输入账户",
+                                      hintStyle: TextStyle(
+                                        fontSize: 16,
+                                        color: ref.watch(themeProvider).themeColor.hintColor(),
+                                      ),
+                                    ),
+                                    autofocus: false,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
                           const SizedBox(
                             height: 10,
                           ),
-                          Row(
-                            children: [
-                              const SizedBox(
-                                width: 40,
-                                child: Text(
-                                  "密码",
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 30,
-                              ),
-                              Expanded(
-                                child: TextField(
-                                  onChanged: (_) {
-                                    setState(() {});
-                                  },
-                                  controller: _passwordController,
-                                  obscureText: true,
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    enabledBorder: InputBorder.none,
-                                    focusedBorder: InputBorder.none,
-                                    isDense: true,
-                                    contentPadding: const EdgeInsets.all(4),
-                                    hintText: "请输入密码",
-                                    hintStyle: TextStyle(
+                          Container(
+                            decoration: BoxDecoration(
+                              color: ref.watch(themeProvider).themeColor.searchBgColor(),
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                            padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
+                            child: Row(
+                              children: [
+                                const SizedBox(
+                                  width: 40,
+                                  child: Text(
+                                    "密码",
+                                    style: TextStyle(
                                       fontSize: 16,
-                                      color: ref.watch(themeProvider).themeColor.hintColor(),
                                     ),
                                   ),
-                                  autofocus: false,
                                 ),
-                              ),
-                            ],
-                          ),
-                          const Divider(
-                            color: Color(0xff999999),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          const SizedBox(
-                            width: 40,
-                            child: Text(
-                              "别名",
-                              style: TextStyle(
-                                fontSize: 16,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 30,
-                          ),
-                          Expanded(
-                            child: TextField(
-                              inputFormatters: [
-                                LengthLimitingTextInputFormatter(10),
+                                const SizedBox(
+                                  width: 30,
+                                ),
+                                Expanded(
+                                  child: TextField(
+                                    onChanged: (_) {
+                                      setState(() {});
+                                    },
+                                    controller: _passwordController,
+                                    obscureText: true,
+                                    decoration: InputDecoration(
+                                      border: InputBorder.none,
+                                      enabledBorder: InputBorder.none,
+                                      focusedBorder: InputBorder.none,
+                                      isDense: true,
+                                      contentPadding: const EdgeInsets.all(4),
+                                      hintText: "请输入密码",
+                                      hintStyle: TextStyle(
+                                        fontSize: 16,
+                                        color: ref.watch(themeProvider).themeColor.hintColor(),
+                                      ),
+                                    ),
+                                    autofocus: false,
+                                  ),
+                                ),
                               ],
-                              controller: _aliasController,
-                              decoration: InputDecoration(
-                                border: InputBorder.none,
-                                enabledBorder: InputBorder.none,
-                                focusedBorder: InputBorder.none,
-                                isDense: true,
-                                contentPadding: const EdgeInsets.all(4),
-                                hintText: "请输入别名(选填),仅用于展示",
-                                hintStyle: TextStyle(
-                                  fontSize: 16,
-                                  color: ref.watch(themeProvider).themeColor.hintColor(),
-                                ),
-                              ),
-                              autofocus: false,
                             ),
                           ),
                         ],
                       ),
-                      const Divider(
-                        color: Color(0xff999999),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Container(
+                        decoration: BoxDecoration(
+                          color: ref.watch(themeProvider).themeColor.searchBgColor(),
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
+                        child: Row(
+                          children: [
+                            const SizedBox(
+                              width: 40,
+                              child: Text(
+                                "别名",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(
+                              width: 30,
+                            ),
+                            Expanded(
+                              child: TextField(
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(10),
+                                ],
+                                controller: _aliasController,
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
+                                  isDense: true,
+                                  contentPadding: const EdgeInsets.all(4),
+                                  hintText: "请输入别名(选填),仅用于展示",
+                                  hintStyle: TextStyle(
+                                    fontSize: 16,
+                                    color: ref.watch(themeProvider).themeColor.hintColor(),
+                                  ),
+                                ),
+                                autofocus: false,
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                       const SizedBox(
                         height: 10,
@@ -407,7 +426,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                 ],
                         ),
                         borderRadius: const BorderRadius.all(
-                          Radius.circular(10),
+                          Radius.circular(14),
                         ),
                       ),
                       child: SizedBox(

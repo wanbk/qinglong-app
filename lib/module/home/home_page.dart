@@ -250,15 +250,23 @@ class HomePageState extends ConsumerState<HomePage> {
                 ),
                 bottomNavigationBar: ClipRect(
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 10.0, sigmaY: 10.0),
+                    filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
                     child: Container(
                       height: kBottomNavigationBarHeight + MediaQuery.of(context).padding.bottom,
                       width: MediaQuery.of(context).size.width,
-                      color: ref
-                          .watch(themeProvider)
-                          .currentTheme
-                          .bottomNavigationBarTheme
-                          .backgroundColor,
+                      decoration: BoxDecoration(
+                        color: ref.watch(themeProvider).themeMode == modeDark
+                            ? const Color(0xCC000000)
+                            : const Color(0xCCF2F2F7),
+                        border: Border(
+                          top: BorderSide(
+                            color: ref.watch(themeProvider).themeMode == modeDark
+                                ? const Color(0xFF38383A)
+                                : const Color(0xFFC6C6C8),
+                            width: 0.5,
+                          ),
+                        ),
+                      ),
                       child: BottomNavigationBar2(
                         backgroundColor: Colors.transparent,
                         items: titles
@@ -453,13 +461,20 @@ class HomePageState extends ConsumerState<HomePage> {
       count = MultiAccountUserInfoViewModel.maxAccount;
     }
     return ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(14),
       child: Container(
         constraints:
             BoxConstraints(maxHeight: MediaQuery.of(context).size.height - kToolbarHeight * 2),
         decoration: BoxDecoration(
           color: ref.watch(themeProvider).themeColor.settingBgColor(),
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.1),
+              blurRadius: 20,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
         child: SingleChildScrollView(
           child: Column(

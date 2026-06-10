@@ -182,58 +182,53 @@ class ConfigCell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, ref) {
-    return InkWell(
-      onTap: () {
-        Navigator.of(context).pushNamed(Routes.routeConfigDetail, arguments: {
-          "bean": bean,
-        });
-      },
-      child: SizedBox(
-        width: MediaQuery.of(context).size.width,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 15,
-                vertical: 8,
-              ),
-              child: Material(
-                color: Colors.transparent,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(
-                    vertical: 10,
-                    horizontal: 15,
-                  ),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          bean.title ?? "",
-                          maxLines: 1,
-                          style: TextStyle(
-                            overflow: TextOverflow.ellipsis,
-                            color: ref.watch(themeProvider).themeColor.titleColor(),
-                            fontSize: 17,
-                          ),
-                        ),
-                      ),
-                      Image.asset(
-                        "assets/images/icon_right.png",
-                        fit: BoxFit.cover,
-                        width: 18,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            const Divider(
-              height: 1,
-              indent: 15,
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Container(
+        decoration: BoxDecoration(
+          color: ref.watch(themeProvider).themeColor.settingBgColor(),
+          borderRadius: BorderRadius.circular(14),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.04),
+              blurRadius: 10,
+              offset: const Offset(0, 2),
             ),
           ],
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(14),
+          onTap: () {
+            Navigator.of(context).pushNamed(Routes.routeConfigDetail, arguments: {
+              "bean": bean,
+            });
+          },
+          child: Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: 15,
+              vertical: 14,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    bean.title ?? "",
+                    maxLines: 1,
+                    style: TextStyle(
+                      overflow: TextOverflow.ellipsis,
+                      color: ref.watch(themeProvider).themeColor.titleColor(),
+                      fontSize: 17,
+                    ),
+                  ),
+                ),
+                Image.asset(
+                  "assets/images/icon_right.png",
+                  fit: BoxFit.cover,
+                  width: 18,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

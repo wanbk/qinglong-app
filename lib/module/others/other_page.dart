@@ -145,7 +145,7 @@ class OtherPageState extends ConsumerState<OtherPage>
                               width: 15,
                             ),
                             ClipRRect(
-                              borderRadius: BorderRadius.circular(10),
+                              borderRadius: BorderRadius.circular(14),
                               child: (userIcon != null && userIcon!.isNotEmpty)
                                   ? CachedNetworkImage(
                                       imageUrl: userIcon!,
@@ -251,11 +251,18 @@ class OtherPageState extends ConsumerState<OtherPage>
                       Container(
                         margin: const EdgeInsets.symmetric(horizontal: 15),
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(14),
                           color: ref
                               .watch(themeProvider)
                               .themeColor
                               .settingBordorColor(),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.04),
+                              blurRadius: 10,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
                         ),
                         child: Row(
                           children: [
@@ -446,14 +453,10 @@ class OtherPageState extends ConsumerState<OtherPage>
                   ),
                 ),
                 Container(
-                  margin: const EdgeInsets.only(
-                    left: 15,
-                    right: 15,
-                    top: 20,
-                  ),
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   child: InkWell(
                     borderRadius: const BorderRadius.all(
-                      Radius.circular(10),
+                      Radius.circular(14),
                     ),
                     onTap: () {
                       Navigator.of(context)
@@ -473,10 +476,17 @@ class OtherPageState extends ConsumerState<OtherPage>
                         color: ref
                             .watch(themeProvider)
                             .themeColor
-                            .settingBordorColor(),
+                            .settingBgColor(),
                         borderRadius: const BorderRadius.all(
-                          Radius.circular(10),
+                          Radius.circular(14),
                         ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.04),
+                            blurRadius: 10,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
                       ),
                       child: Padding(
                         padding: const EdgeInsets.only(
@@ -509,13 +519,20 @@ class OtherPageState extends ConsumerState<OtherPage>
                   height: 20,
                 ),
                 Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 15),
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
                     color: ref
                         .watch(themeProvider)
                         .themeColor
-                        .settingBordorColor(),
+                        .settingBgColor(),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.04),
+                        blurRadius: 10,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   width: MediaQuery.of(context).size.width,
                   padding: const EdgeInsets.symmetric(
@@ -573,13 +590,20 @@ class OtherPageState extends ConsumerState<OtherPage>
                   height: 20,
                 ),
                 Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 15),
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
                     color: ref
                         .watch(themeProvider)
                         .themeColor
-                        .settingBordorColor(),
+                        .settingBgColor(),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.04),
+                        blurRadius: 10,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   width: MediaQuery.of(context).size.width,
                   padding: const EdgeInsets.symmetric(
@@ -693,13 +717,20 @@ class OtherPageState extends ConsumerState<OtherPage>
                   height: 20,
                 ),
                 Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 15),
+                  margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
                     color: ref
                         .watch(themeProvider)
                         .themeColor
-                        .settingBordorColor(),
+                        .settingBgColor(),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.04),
+                        blurRadius: 10,
+                        offset: const Offset(0, 2),
+                      ),
+                    ],
                   ),
                   width: MediaQuery.of(context).size.width,
                   padding: const EdgeInsets.symmetric(
