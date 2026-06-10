@@ -49,7 +49,6 @@ class _TaskLogDetailPageState extends ConsumerState<TaskLogDetailPage>
               child: SelectableText(
                 (content == null || content!.isEmpty) ? "暂无数据" : content!,
                 selectionHeightStyle: BoxHeightStyle.max,
-                selectionWidthStyle: BoxWidthStyle.max,
                 style: const TextStyle(
                   fontSize: 12,
                 ),

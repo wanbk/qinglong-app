@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:icloud_storage/icloud_storage.dart';
+// import 'package:icloud_storage/icloud_storage.dart'; // iOS only
 import 'package:qinglong_app/base/ql_app_bar.dart';
 import 'package:qinglong_app/utils/icloud_utils.dart';
 
@@ -42,10 +42,11 @@ class _IcloudFilePageState extends State<IcloudFilePage> {
   }
 
   void getFiles() async {
-    final iCloudStorage = await ICloudStorage.getInstance(ICloudUtils.containerID);
-    final fileList = await iCloudStorage.gatherFiles(onUpdate: (stream) {});
-    list.clear();
-    list.addAll(fileList);
-    setState(() {});
+    // iCloud storage is iOS only
+    // final iCloudStorage = await ICloudStorage.getInstance(ICloudUtils.containerID);
+    // final fileList = await iCloudStorage.gatherFiles(onUpdate: (stream) {});
+    // list.clear();
+    // list.addAll(fileList);
+    // setState(() {});
   }
 }

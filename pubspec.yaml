@@ -19,9 +19,9 @@ dependencies:
   back_button_interceptor: ^7.0.3
   flutter_slidable: ^3.1.1
   dio: ^5.7.0
-  json_conversion_annotation: ^0.0.4
+  json_conversion_annotation: any
   logger: ^2.4.0
-  intl: ^0.19.0
+  intl: ^0.20.0
   get_it: ^8.0.2
   highlight: ^0.7.0
   drag_and_drop_lists: ^0.3.3
@@ -35,7 +35,6 @@ dependencies:
   local_auth: ^2.3.0
   share_plus: ^10.1.4
   pretty_dio_logger: ^1.4.0
-  icloud_storage: ^1.1.0
   path_provider: ^2.1.5
   date_format: ^2.0.9
   flutter_easyloading: ^3.0.5
@@ -48,7 +47,7 @@ dependencies:
   launch_review: ^3.0.1
   flutter_scroll_to_top: ^2.3.0
   json_table: ^2.0.1
-  extended_text: ^12.0.1
+  extended_text: ^15.0.2
   lottie: ^3.2.0
   quick_actions: ^1.0.8
   webview_flutter: ^4.10.0
@@ -64,7 +63,6 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.2
   change_app_package_name: ^1.4.0
   build_runner: ^2.4.13
-  json_conversion: ^0.0.4
   flutter_test:
     sdk: flutter
   flutter_lints: ^4.0.0

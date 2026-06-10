@@ -540,7 +540,6 @@ class SubscribeDetailCell extends ConsumerWidget {
                           desc!,
                           textAlign: TextAlign.right,
                           selectionHeightStyle: BoxHeightStyle.max,
-                          selectionWidthStyle: BoxWidthStyle.max,
                           onTap: () {
                             if (taped != null) {
                               taped!();

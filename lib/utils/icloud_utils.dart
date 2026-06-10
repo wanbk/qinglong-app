@@ -15,6 +15,12 @@ import 'package:path/path.dart' as path;
 
 
 
+class ICloudFile {
+  final String relativePath;
+
+  ICloudFile({required this.relativePath});
+}
+
 class ICloudUtils {
   static bool remindError = false;
 

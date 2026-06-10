@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -51,11 +49,11 @@ class CodeMirrorViewState extends CodeMirrorViewImplState<CodeMirrorView> {
 
   Future<void> showSearchBar() async {
     if (isShowSearch) {
-      await _controller?.runJavascript(
+      await _controller?.runJavaScript(
         'clearSearchText()',
       );
     } else {
-      await _controller?.runJavascript(
+      await _controller?.runJavaScript(
         'searchText()',
       );
     }
@@ -64,7 +62,6 @@ class CodeMirrorViewState extends CodeMirrorViewImplState<CodeMirrorView> {
 
   @override
   Widget build(BuildContext context) {
-    if (Platform.isAndroid) WebView.platform = SurfaceAndroidWebView();
     return FutureBuilder<String>(
         future: rootBundle.loadString('assets/codemirror.html'),
         builder: (context, snapshot) {
@@ -75,95 +72,104 @@ class CodeMirrorViewState extends CodeMirrorViewImplState<CodeMirrorView> {
             builder: (context, dimens) {
               return KeyboardVisibilityBuilder(builder: (context, isKeyboardVisible) {
                 if (isLoaded) {
-                  _controller?.runJavascript(
+                  _controller?.runJavaScript(
                     'editor.setSize(${dimens.maxWidth},${dimens.maxHeight})',
                   );
                 }
 
-                return WebView(
-                  backgroundColor: ref.watch(themeProvider).themeColor.codeBgColor(),
-                  debuggingEnabled: true,
-                  initialUrl: getHtml(snapshot.data ?? ""),
-                  onWebViewCreated: (controller) {
-                    if (MultiAccountPageState.useAction().isEmpty) {
-                      if (!isLoadedJs) {
-                        isLoadedJs = true;
-                        WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
-                          EasyLoading.show(status: "加载中");
-                        });
-                      }
-                    }
-                    _controller = controller;
-                  },
-                  onPageFinished: (url) {
-                    _controller?.runJavascript(
-                      'editor.setSize(${dimens.maxWidth},${dimens.maxHeight})',
-                    );
-                    widget.onCreate(EditorController(
-                      setOptions: (val) async {
-                        readOnly = val.readOnly;
-                        _controller?.runJavascript(
-                          'editor.setSize(${dimens.maxWidth},${dimens.maxHeight})',
-                        );
-
-                        await _controller?.runJavascript(
-                          'editor.setOption("mode", "${val.mode}")',
-                        );
-                        await _controller?.runJavascript(
-                          'editor.setOption("theme", "${val.theme}")',
-                        );
-                        await _controller?.runJavascript(
-                          'editor.setOption("readOnly", ${val.readOnly ? '\"nocursor\"' : false})',
-                        );
-
-                        await _controller?.runJavascript(
-                          'editor.setOption("lineNumbers", ${val.showLineNumber})',
-                        );
-                        await Future.delayed(
-                          const Duration(milliseconds: 200),
-                        );
-                        await _controller?.runJavascript(
-                          'editor.refresh()',
-                        );
-                        await EasyLoading.dismiss();
-                        if (widget.options.mode != val.mode || widget.options.theme != val.theme) {
-                          await _controller?.loadUrl(getHtml(snapshot.data ?? ""));
-                        }
-                      },
-                      setValue: (val) async {
-                        TextPainter painter = TextPainter(
-                          text: TextSpan(
-                            text: val,
-                            style: const TextStyle(
-                              fontSize: 15,
-                            ),
-                          ),
-                          textDirection: TextDirection.ltr,
-                        );
-                        painter.layout(
-                          maxWidth: MediaQuery.of(context).size.width,
-                        );
-                        isLoaded = true;
-                        final raw = Uri.encodeComponent(val);
-                        _controller?.runJavascript('editor.setValue(decodeURIComponent("$raw"))');
-                      },
-                      refresh: () async {
-                        const delay = Duration(milliseconds: 50);
-                        await Future.delayed(delay);
-                        _controller?.runJavascript(
-                          'editor.refresh()',
-                        );
-                      },
-                    ));
-                  },
-                  javascriptMode: JavascriptMode.unrestricted,
-                  javascriptChannels: {
-                    JavascriptChannel(
-                      name: 'MessageInvoker',
+                if (_controller == null) {
+                  _controller = WebViewController()
+                    ..setJavaScriptMode(JavaScriptMode.unrestricted)
+                    ..setBackgroundColor(
+                      ref.watch(themeProvider).themeColor.codeBgColor(),
+                    )
+                    ..addJavaScriptChannel(
+                      'MessageInvoker',
                       onMessageReceived: (event) => widget.onValue(event.message),
-                    ),
-                  },
-                );
+                    )
+                    ..setNavigationDelegate(
+                      NavigationDelegate(
+                        onPageFinished: (url) {
+                          _controller?.runJavaScript(
+                            'editor.setSize(${dimens.maxWidth},${dimens.maxHeight})',
+                          );
+                          widget.onCreate(EditorController(
+                            setOptions: (val) async {
+                              readOnly = val.readOnly;
+                              _controller?.runJavaScript(
+                                'editor.setSize(${dimens.maxWidth},${dimens.maxHeight})',
+                              );
+
+                              await _controller?.runJavaScript(
+                                'editor.setOption("mode", "${val.mode}")',
+                              );
+                              await _controller?.runJavaScript(
+                                'editor.setOption("theme", "${val.theme}")',
+                              );
+                              await _controller?.runJavaScript(
+                                'editor.setOption("readOnly", ${val.readOnly ? '\"nocursor\"' : false})',
+                              );
+
+                              await _controller?.runJavaScript(
+                                'editor.setOption("lineNumbers", ${val.showLineNumber})',
+                              );
+                              await Future.delayed(
+                                const Duration(milliseconds: 200),
+                              );
+                              await _controller?.runJavaScript(
+                                'editor.refresh()',
+                              );
+                              await EasyLoading.dismiss();
+                              if (widget.options.mode != val.mode || widget.options.theme != val.theme) {
+                                await _controller?.loadRequest(
+                                  Uri.parse(getHtml(snapshot.data ?? "")),
+                                );
+                              }
+                            },
+                            setValue: (val) async {
+                              TextPainter painter = TextPainter(
+                                text: TextSpan(
+                                  text: val,
+                                  style: const TextStyle(
+                                    fontSize: 15,
+                                  ),
+                                ),
+                                textDirection: TextDirection.ltr,
+                              );
+                              painter.layout(
+                                maxWidth: MediaQuery.of(context).size.width,
+                              );
+                              isLoaded = true;
+                              final raw = Uri.encodeComponent(val);
+                              _controller?.runJavaScript('editor.setValue(decodeURIComponent("$raw"))');
+                            },
+                            refresh: () async {
+                              const delay = Duration(milliseconds: 50);
+                              await Future.delayed(delay);
+                              _controller?.runJavaScript(
+                                'editor.refresh()',
+                              );
+                            },
+                          ));
+                        },
+                      ),
+                    );
+
+                  if (MultiAccountPageState.useAction().isEmpty) {
+                    if (!isLoadedJs) {
+                      isLoadedJs = true;
+                      WidgetsBinding.instance.addPostFrameCallback((timeStamp) {
+                        EasyLoading.show(status: "加载中");
+                      });
+                    }
+                  }
+
+                  _controller!.loadRequest(
+                    Uri.parse(getHtml(snapshot.data ?? "")),
+                  );
+                }
+
+                return WebViewWidget(controller: _controller!);
               });
             },
           );

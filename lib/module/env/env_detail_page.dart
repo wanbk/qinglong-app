@@ -226,7 +226,6 @@ class EnvDetailCell extends ConsumerWidget {
                         child: SelectableText(
                           desc!,
                           selectionHeightStyle: BoxHeightStyle.max,
-                          selectionWidthStyle: BoxWidthStyle.max,
                           onTap: () {
                             if (taped != null) {
                               taped!();

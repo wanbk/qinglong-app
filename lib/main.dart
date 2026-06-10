@@ -19,7 +19,6 @@ import 'package:qinglong_app/utils/extension.dart';
 import 'package:qinglong_app/utils/sp_utils.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:local_auth_android/local_auth_android.dart';
-import 'package:local_auth_ios/local_auth_ios.dart';
 import 'package:quick_actions/quick_actions.dart';
 
 final getIt = GetIt.instance;
@@ -347,9 +346,6 @@ class MultiAccountPageState extends ConsumerState<MultiAccountPage>
     auth.authenticate(localizedReason: "请验证你的身份", authMessages: [
       const AndroidAuthMessages(
         signInTitle: '请验证你的身份',
-        cancelButton: '取消',
-      ),
-      const IOSAuthMessages(
         cancelButton: '取消',
       ),
     ]).then((value) {

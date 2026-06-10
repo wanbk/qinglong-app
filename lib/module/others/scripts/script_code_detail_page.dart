@@ -188,7 +188,6 @@ class ScriptCodeDetailPageState extends ConsumerState<ScriptCodeDetailPage> with
         ? Center(
             child: SelectableText(
               getPrettyJSONString(),
-              selectionWidthStyle: BoxWidthStyle.max,
               selectionHeightStyle: BoxHeightStyle.max,
             ),
           )

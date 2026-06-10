@@ -100,7 +100,6 @@ class _LoginLogPageState extends ConsumerState<LoginLogPage>
                         ),
                         SelectableText(
                           "${item.ip}",
-                          selectionWidthStyle: BoxWidthStyle.max,
                           selectionHeightStyle: BoxHeightStyle.max,
                           style: TextStyle(
                             color:

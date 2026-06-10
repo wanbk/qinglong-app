@@ -101,7 +101,6 @@ class HighlightView extends StatelessWidget {
             children:
                 _convert(highlight.parse(source, language: language).nodes!),
           ),
-          selectionWidthStyle: BoxWidthStyle.max,
           selectionHeightStyle: BoxHeightStyle.max,
         ),
       ),

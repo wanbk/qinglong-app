@@ -165,7 +165,7 @@ class ThemeViewModel extends ChangeNotifier {
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: _primaryColor,
       ),
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
         labelStyle: const TextStyle(
           fontSize: 14,
         ),
@@ -179,7 +179,6 @@ class ThemeViewModel extends ChangeNotifier {
         ),
       ),
       hintColor: const Color(0xffBBBBBB),
-      toggleableActiveColor: _primaryColor,
       checkboxTheme: CheckboxThemeData(
         checkColor: MaterialStateProperty.resolveWith(
           (Set<MaterialState> states) {
@@ -282,7 +281,7 @@ class ThemeViewModel extends ChangeNotifier {
       progressIndicatorTheme: ProgressIndicatorThemeData(
         color: _primaryColor,
       ),
-      tabBarTheme: TabBarTheme(
+      tabBarTheme: TabBarThemeData(
         labelStyle: const TextStyle(
           fontSize: 14,
         ),
@@ -296,7 +295,6 @@ class ThemeViewModel extends ChangeNotifier {
         ),
       ),
       hintColor: const Color(0xffBBBBBB),
-      toggleableActiveColor: _primaryColor,
       checkboxTheme: CheckboxThemeData(
         checkColor: MaterialStateProperty.resolveWith(
           (Set<MaterialState> states) {
@@ -393,7 +391,7 @@ class ThemeViewModel extends ChangeNotifier {
           borderRadius: BorderRadius.circular(4),
         ),
       ),
-      tabBarTheme: const TabBarTheme(
+      tabBarTheme: const TabBarThemeData(
         labelStyle: TextStyle(
           fontSize: 14,
         ),
@@ -407,7 +405,6 @@ class ThemeViewModel extends ChangeNotifier {
         secondary: _primaryColor,
         primary: _primaryColor,
       ),
-      toggleableActiveColor: _primaryColor,
       checkboxTheme: CheckboxThemeData(
         checkColor: MaterialStateProperty.resolveWith(
           (Set<MaterialState> states) {
